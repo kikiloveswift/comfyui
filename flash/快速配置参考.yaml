@@ -1,0 +1,501 @@
+# 闪电角色融入背景 - 快速配置参考
+# ===========================================
+
+# 基础信息
+project:
+  name: "闪电角色背景融合"
+  version: "1.0"
+  created: "2025-10-30"
+  hardware: "RTX 4090 24GB"
+
+# ===========================================
+# 场景描述
+# ===========================================
+scene:
+  background:
+    file: "background.png"
+    description: "现代城市户外广场，秋天银杏树"
+    style: "真实摄影"
+    resolution: "原始尺寸 → 标准化为 1920x1080"
+    
+  character:
+    file: "shandian.png"
+    description: "3D卡通小男孩，蓝绿色衣服，闪电标志"
+    style: "3D渲染/卡通"
+    position: "画面右侧，中部位置"
+    size: "占画面约 1/4 高度"
+
+# ===========================================
+# 方案选择
+# ===========================================
+modes:
+  static_image:
+    enabled: true
+    description: "生成单张高清融合图"
+    output: "PNG, 1920x1080"
+    time: "3-5 分钟"
+    nodes_to_enable: [1-36]
+    nodes_to_disable: [40-50]
+    
+  animation:
+    enabled: false
+    description: "生成 16 帧走路动画"
+    output: "MP4, 1920x1080, 12 FPS"
+    time: "8-12 分钟"
+    nodes_to_enable: [1-2, 3-15, 40-50]
+    nodes_to_disable: [21-36]
+
+# ===========================================
+# 核心参数配置
+# ===========================================
+parameters:
+  
+  # 节点 3: 背景尺寸
+  background_resolution:
+    width: 1920
+    height: 1080
+    method: "nearest-exact"
+    notes: "标准 Full HD"
+  
+  # 节点 5: 角色缩放 ⭐ 重要
+  character_scale:
+    width: 480
+    height: 640
+    method: "lanczos"
+    notes: |
+      调整指南:
+      - 太大 → 减小 (如 360x480)
+      - 太小 → 增大 (如 600x800)
+      - 保持比例 3:4
+  
+  # 节点 15: 角色定位 ⭐ 最重要
+  character_position:
+    x: 1200  # 水平位置
+    y: 380   # 垂直位置
+    feather: 3  # 边缘羽化
+    resize: false
+    notes: |
+      位置参考 (1920x1080):
+      左侧: x=200-400
+      中间: x=800-1000
+      右侧: x=1200-1500 ← 当前
+      
+      顶部: y=100-300
+      中部: y=350-500 ← 当前
+      底部: y=600-800
+  
+  # 节点 21: 图像融合 ⭐ 核心
+  image_fusion:
+    seed: 42
+    steps: 35
+    cfg_scale: 8.0
+    denoise: 0.45  # ⭐ 最关键参数
+    sampler: "dpmpp_2m_sde"
+    scheduler: "karras"
+    notes: |
+      Denoise 调优:
+      0.3 → 保守 (轮廓明显)
+      0.45 → 推荐 (最佳平衡) ⭐
+      0.6 → 激进 (可能失真)
+  
+  # 节点 25-27: 超分辨率
+  upscale:
+    model: "RealESRGAN_x4plus.pth"
+    scale_factor: 4
+    final_resolution:
+      width: 1920
+      height: 1080
+    notes: "4x放大后缩回，保留细节"
+  
+  # 节点 30: 锐化
+  sharpness:
+    strength: 1.5
+    notes: |
+      1.0 → 无锐化
+      1.5 → 适中 ⭐
+      2.0 → 强锐化
+  
+  # 节点 31: 色彩校正
+  color_correction:
+    rgb_lift: [1.05, 1.05, 1.05]
+    rgb_gamma: [0.98, 0.98, 0.98]
+    notes: "微调让角色和背景色调统一"
+
+# ===========================================
+# 动画模式参数（可选）
+# ===========================================
+animation_parameters:
+  
+  # 节点 40: AnimateDiff
+  animatediff:
+    model: "mm_sd_v15_v2.ckpt"
+    beta_schedule: "sqrt_linear"
+    motion_scale: 1.0
+    apply_v2_models_properly: true
+  
+  # 节点 41: 上下文配置
+  context:
+    context_length: 16
+    context_stride: 1
+    context_overlap: 4
+    context_schedule: "uniform"
+    closed_loop: false
+  
+  # 节点 45: 帧数设置
+  frames:
+    batch_size: 16
+    width: 1920
+    height: 1080
+  
+  # 节点 46: 动画采样
+  animation_sampler:
+    seed: 42
+    steps: 25
+    cfg_scale: 7.5
+    denoise: 1.0
+    sampler: "dpmpp_2m_sde"
+    scheduler: "karras"
+  
+  # 节点 50: 视频输出
+  video_output:
+    fps: 12
+    format: "video/h264-mp4"
+    filename: "shandian_walking_animation"
+
+# ===========================================
+# 提示词配置
+# ===========================================
+prompts:
+  
+  positive: |
+    masterpiece, best quality, ultra high res, photorealistic, 8k uhd, dslr, 
+    outdoor urban plaza, autumn ginkgo trees, modern architecture, 
+    3d cartoon character walking, cute style boy with blue-green clothing and lightning symbol, 
+    seamless integration, natural lighting, soft shadows, 
+    character on the right side of frame, walking motion, 
+    cinematic composition, depth of field, professional photography
+  
+  negative: |
+    lowres, bad anatomy, bad quality, blurry, jpeg artifacts, 
+    overexposed, underexposed, inconsistent lighting, 
+    floating object, poorly integrated, artificial look, 
+    flat shading, cartoonish background, style mismatch, 
+    low quality character, distorted proportions
+  
+  enhancement_keywords:
+    for_better_integration:
+      - "seamless blend"
+      - "natural placement"
+      - "contact shadow"
+      - "grounded"
+      - "ambient occlusion"
+    
+    for_lighting:
+      - "consistent lighting"
+      - "matching shadows"
+      - "natural illumination"
+      - "soft rim light"
+    
+    for_atmosphere:
+      warm:
+        - "warm tone"
+        - "golden hour"
+        - "soft sunlight"
+      cool:
+        - "cool tone"
+        - "overcast"
+        - "diffused light"
+
+# ===========================================
+# 质量预设
+# ===========================================
+quality_presets:
+  
+  quick_test:
+    description: "快速测试预览"
+    resolution: "1280x720"
+    upscale: false
+    denoise: 0.3
+    steps: 20
+    sharpness: 1.0
+    time: "1-2 分钟"
+    quality: "⭐⭐⭐"
+  
+  standard:
+    description: "标准质量"
+    resolution: "1920x1080"
+    upscale: "2x"
+    denoise: 0.45
+    steps: 30
+    sharpness: 1.3
+    time: "3-4 分钟"
+    quality: "⭐⭐⭐⭐"
+  
+  high_quality:
+    description: "高质量（当前配置）"
+    resolution: "1920x1080"
+    upscale: "4x"
+    denoise: 0.45
+    steps: 35
+    sharpness: 1.5
+    time: "3-5 分钟"
+    quality: "⭐⭐⭐⭐⭐"
+  
+  ultra_quality:
+    description: "极致质量"
+    resolution: "2560x1440"
+    upscale: "4x"
+    denoise: 0.50
+    steps: 45
+    sharpness: 1.8
+    time: "8-10 分钟"
+    quality: "⭐⭐⭐⭐⭐"
+
+# ===========================================
+# 常见调整场景
+# ===========================================
+adjustment_scenarios:
+  
+  scenario_1:
+    issue: "角色太飘，不真实"
+    solutions:
+      - action: "增加 denoise"
+        parameter: "节点21.denoise"
+        from: 0.45
+        to: 0.55
+      - action: "提示词添加"
+        keywords: ["grounded", "contact shadow", "standing on ground"]
+      - action: "增加羽化"
+        parameter: "节点15.feather"
+        from: 3
+        to: 5
+  
+  scenario_2:
+    issue: "颜色不协调"
+    solutions:
+      - action: "调整色温（背景偏暖）"
+        parameter: "节点31.rgb_lift"
+        adjust: "R↑ G→ B↓"
+      - action: "调整色温（背景偏冷）"
+        parameter: "节点31.rgb_lift"
+        adjust: "R↓ G→ B↑"
+  
+  scenario_3:
+    issue: "边缘有白边"
+    solutions:
+      - action: "增加羽化"
+        parameter: "节点15.feather"
+        from: 3
+        to: 6
+      - action: "检查抠图质量"
+        note: "使用更好的背景移除工具"
+  
+  scenario_4:
+    issue: "角色太模糊"
+    solutions:
+      - action: "增加锐化"
+        parameter: "节点30.strength"
+        from: 1.5
+        to: 2.0
+      - action: "确保超分辨率启用"
+        check: "节点25-27"
+      - action: "使用更好的缩放算法"
+        parameter: "节点5.method"
+        value: "lanczos"
+  
+  scenario_5:
+    issue: "动画不流畅"
+    solutions:
+      - action: "增加上下文长度"
+        parameter: "节点41.context_length"
+        from: 16
+        to: 24
+      - action: "增加重叠帧"
+        parameter: "节点41.context_overlap"
+        from: 4
+        to: 6
+      - action: "增加采样步数"
+        parameter: "节点46.steps"
+        from: 25
+        to: 30
+
+# ===========================================
+# 位置预设
+# ===========================================
+position_presets:
+  
+  center_stage:
+    name: "中心舞台"
+    x: 960
+    y: 540
+    size: [640, 853]
+    notes: "角色居中，适合特写"
+  
+  right_side_walking:
+    name: "右侧行走（当前）"
+    x: 1200
+    y: 380
+    size: [480, 640]
+    notes: "角色在右侧，视线向左"
+  
+  left_side_entering:
+    name: "左侧入场"
+    x: 300
+    y: 400
+    size: [480, 640]
+    notes: "从左侧进入画面"
+  
+  background_small:
+    name: "背景小角色"
+    x: 1400
+    y: 500
+    size: [240, 320]
+    notes: "远景小角色，增加深度"
+  
+  foreground_large:
+    name: "前景大特写"
+    x: 800
+    y: 200
+    size: [800, 1066]
+    notes: "占据画面主要位置"
+
+# ===========================================
+# 模型要求
+# ===========================================
+required_models:
+  
+  checkpoint:
+    name: "realisticVisionV60B1_v51VAE.safetensors"
+    type: "SD 1.5"
+    size: "2.13 GB"
+    download: "https://civitai.com/models/4201"
+    location: "models/checkpoints/"
+    priority: "必需"
+  
+  lora:
+    name: "add_detail.safetensors"
+    type: "LoRA"
+    size: "75 MB"
+    download: "https://civitai.com/models/82098"
+    location: "models/loras/"
+    priority: "推荐"
+  
+  upscaler:
+    name: "RealESRGAN_x4plus.pth"
+    type: "Upscale"
+    size: "64 MB"
+    download: "https://github.com/xinntao/Real-ESRGAN"
+    location: "models/upscale_models/"
+    priority: "必需"
+  
+  animatediff:
+    name: "mm_sd_v15_v2.ckpt"
+    type: "Motion Module"
+    size: "1.7 GB"
+    download: "https://huggingface.co/guoyww/animatediff"
+    location: "custom_nodes/ComfyUI-AnimateDiff-Evolved/models/"
+    priority: "动画需要"
+
+# ===========================================
+# 性能指标
+# ===========================================
+performance:
+  
+  hardware_requirements:
+    minimum:
+      gpu: "RTX 3060"
+      vram: "12 GB"
+      ram: "16 GB"
+    
+    recommended:
+      gpu: "RTX 4090"
+      vram: "24 GB"
+      ram: "32 GB"
+  
+  generation_time:
+    static_720p: "1-2 分钟"
+    static_1080p: "3-5 分钟"
+    static_1080p_upscaled: "5-8 分钟"
+    animation_16_frames: "8-12 分钟"
+    animation_32_frames: "15-20 分钟"
+  
+  vram_usage:
+    static_mode: "12-16 GB"
+    animation_mode: "18-22 GB"
+    peak_usage: "24 GB"
+
+# ===========================================
+# 输出规格
+# ===========================================
+output_specifications:
+  
+  static_image:
+    format: "PNG"
+    resolution: "1920 x 1080"
+    color_depth: "8-bit RGB"
+    file_size: "5-8 MB"
+    filename_pattern: "shandian_integrated_hq_XXXXX.png"
+  
+  animation:
+    format: "MP4 (H.264)"
+    resolution: "1920 x 1080"
+    framerate: "12 FPS"
+    duration: "1.33 秒 (16 帧)"
+    bitrate: "自动"
+    file_size: "2-3 MB"
+    filename: "shandian_walking_animation.mp4"
+
+# ===========================================
+# 使用建议
+# ===========================================
+usage_tips:
+  
+  workflow:
+    - "先用静态模式测试参数"
+    - "调整位置和大小到满意"
+    - "确认融合效果良好"
+    - "如需动画再切换模式"
+  
+  optimization:
+    - "使用固定 seed 方便对比"
+    - "先用低分辨率快速迭代"
+    - "满意后再用高分辨率生成"
+    - "善用预览节点检查中间结果"
+  
+  troubleshooting:
+    - "检查素材文件路径"
+    - "验证所有模型已加载"
+    - "查看 ComfyUI 日志"
+    - "逐个节点测试排查"
+
+# ===========================================
+# 文件路径
+# ===========================================
+file_paths:
+  workflow: "flash/闪电角色融入背景-高质量工作流.json"
+  documentation: "flash/工作流使用说明.md"
+  config: "flash/快速配置参考.yaml"
+  
+  inputs:
+    background: "flash/background.png"
+    character: "flash/shandian.png"
+  
+  outputs:
+    directory: "output/"
+    static: "output/shandian_integrated_hq_*.png"
+    animation: "output/shandian_walking_animation.mp4"
+
+# ===========================================
+# 版本信息
+# ===========================================
+version_info:
+  workflow_version: "1.0"
+  comfyui_version: "推荐最新版"
+  created_date: "2025-10-30"
+  last_updated: "2025-10-30"
+  author: "ComfyUI Workflow Expert"
+  
+---
+# 结束
+# 更多信息请查看 工作流使用说明.md
+
