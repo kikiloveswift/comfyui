@@ -1,0 +1,912 @@
+{
+  "id": "skating-scene-v6-ultra-optimized",
+  "revision": 6,
+  "last_node_id": 25,
+  "last_link_id": 35,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": {
+        "0": -1800,
+        "1": 200
+      },
+      "size": {
+        "0": 350,
+        "1": 100
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [2, 3]
+        },
+        {
+          "label": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 5]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "XXMix_9realistic.safetensors"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": {
+        "0": -1800,
+        "1": 370
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [6]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "boy.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": {
+        "0": -1800,
+        "1": 810
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [7]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "girl.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 4,
+      "type": "EmptyImage",
+      "pos": {
+        "0": -1400,
+        "1": 400
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [8]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        1536,
+        768,
+        1
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 5,
+      "type": "ImageScale",
+      "pos": {
+        "0": -1400,
+        "1": 560
+      },
+      "size": {
+        "0": 315,
+        "1": 130
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [9]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        768,
+        768,
+        "center"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": {
+        "0": -1400,
+        "1": 740
+      },
+      "size": {
+        "0": 315,
+        "1": 130
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [10]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        768,
+        768,
+        "center"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 7,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1400,
+        "1": 920
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [11]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 8,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1400,
+        "1": 1120
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [12, 30]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        768,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 9,
+      "type": "VAEEncode",
+      "pos": {
+        "0": -1000,
+        "1": 800
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [13]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1000,
+        "1": 200
+      },
+      "size": {
+        "0": 650,
+        "1": 350
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [14]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(masterpiece:1.4), (best quality:1.4), (ultra detailed:1.3),\n(2.5D style:1.6), (anime style:1.5), (cartoon style:1.5), semi-realistic,\n\n# 🎯 核心人物（极度强调）\n(exactly 1boy and exactly 1girl:1.8), (only 2 people:1.8), (two characters:1.7),\n(boy on left side:1.6), (girl on right side:1.6),\n(holding hands together:1.8), (hand in hand:1.7), (connected hands:1.6),\n(looking at each other:1.3), (facing each other:1.3),\n\n# 🛼 轮滑鞋细节（超级强调）\n(both wearing roller skates:1.8), (detailed inline skates:1.7),\n(visible skate wheels:1.6), (four wheels per skate:1.5),\n(roller skating pose:1.5), (skating motion:1.4),\n(knee pads:1.4), (elbow pads:1.3), (protective gear:1.3),\n\n# 👔 服装\ncolorful sportswear, athletic clothing, casual style,\nboy: casual t-shirt and pants,\ngirl: sporty outfit,\n\n# 😊 表情\n(happy smile:1.5), (joyful expression:1.4), cheerful, laughing,\n\n# 🌈 梦幻背景（丰富但不抢镜）\n(beautiful outdoor skating park:1.4), (fantasy background:1.3),\n(magical sunset sky:1.4), (orange pink clouds:1.3), (golden hour:1.3),\n(rainbow in distance:1.3), (floating cherry blossom petals:1.3),\n(volumetric lighting:1.4), (god rays:1.3), (lens flare:1.2),\n(sparkles:1.2), (magical atmosphere:1.3), (dreamy bokeh:1.3),\n(colorful skating rink:1.3), (beautiful path:1.2),\n(distant mountains:1.2), (balloons floating:1.2), (birds flying:1.2),\n\n# 💎 质量\ndetailed face, detailed eyes, detailed hands, (detailed feet and skates:1.5),\nsharp focus, high detail, vibrant colors, cinematic composition,\ndepth of field, atmospheric perspective, rim lighting,\nbest quality, 8k, ultra detailed"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1000,
+        "1": 600
+      },
+      "size": {
+        "0": 650,
+        "1": 150
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [15]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(worst quality:1.6), (low quality:1.6), (normal quality:1.4),\n(3 or more people:2.0), (multiple boys:2.0), (multiple girls:2.0), (crowd:2.0), (group:1.9),\n(extra person:1.9), (background character:1.8), (many people:1.9),\n(realistic:1.7), (photorealistic:1.7), (photo:1.6), (real life:1.6),\n(no skates:1.9), (barefoot:1.9), (shoes instead of skates:1.8), (sneakers:1.7),\n(standing still:1.6), (not skating:1.6),\n(blurry feet:1.7), (blurry skates:1.7), (missing wheels:1.6),\n(incomplete skates:1.6), (deformed skates:1.6),\n(empty background:1.7), (plain background:1.7), (white background:1.6),\n(messy background:1.5), (cluttered:1.5), (chaotic:1.5),\nflat shading, 2D flat, no depth, simple shading,\nseparated, not holding hands, alone,\nincomplete body, cut off, cropped person,\nsad, angry, crying, gloomy,\nblurry, low resolution, distorted, ugly,\nbad anatomy, bad hands, deformed, extra limbs"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": {
+        "0": -300,
+        "1": 300
+      },
+      "size": {
+        "0": 315,
+        "1": 330
+      },
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "label": "Latent",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [16]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        777777,
+        "randomize",
+        35,
+        9,
+        "dpmpp_2m",
+        "karras",
+        0.25
+      ]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": {
+        "0": 100,
+        "1": 380
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 16
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [17, 18]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": {
+        "0": 400,
+        "1": 200
+      },
+      "size": {
+        "0": 700,
+        "1": 750
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "skating_v6_final"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 15,
+      "type": "PreviewImage",
+      "pos": {
+        "0": 400,
+        "1": 1000
+      },
+      "size": {
+        "0": 700,
+        "1": 600
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "Note",
+      "pos": {
+        "0": -1800,
+        "1": 100
+      },
+      "size": {
+        "0": 350,
+        "1": 100
+      },
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📌 版本: V6 - 超级优化版\n日期: 2025-10-29\n\n🎯 核心改进:\n• 放大到 768x768 保留更多细节\n• denoise=0.25 超低重绘\n• 权重大幅提升"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": {
+        "0": -1400,
+        "1": 300
+      },
+      "size": {
+        "0": 315,
+        "1": 80
+      },
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 关键改进1: 更大的画布\n\n1536x768 (之前1024x512)\n每个人物 768x768 (之前512x512)"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "pos": {
+        "0": -1000,
+        "1": 100
+      },
+      "size": {
+        "0": 650,
+        "1": 80
+      },
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 关键改进2: 超强提示词权重\n\n轮滑鞋: 1.6-1.8 | 手拉手: 1.7-1.8 | 人数: 1.8-2.0"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 19,
+      "type": "Note",
+      "pos": {
+        "0": -300,
+        "1": 200
+      },
+      "size": {
+        "0": 315,
+        "1": 80
+      },
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 关键改进3: 极低重绘强度\n\ndenoise=0.25 (保留75%原图)\nCFG=9 (强引导)"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 20,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -1000,
+        "1": 900
+      },
+      "size": {
+        "0": 650,
+        "1": 500
+      },
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 21,
+      "type": "Note",
+      "pos": {
+        "0": -1000,
+        "1": 1450
+      },
+      "size": {
+        "0": 650,
+        "1": 200
+      },
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "👀 合成预览检查:\n\n应该看到:\n✅ 左边：完整的男孩 (768x768)\n✅ 右边：完整的女孩 (768x768)\n✅ 总尺寸：1536x768\n✅ 两人都在画面中，没有裁剪\n\n如果不对:\n→ 调整节点7的x为其他值（当前x=0）\n→ 调整节点8的x为其他值（当前x=768）"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 22,
+      "type": "Note",
+      "pos": {
+        "0": 400,
+        "1": 100
+      },
+      "size": {
+        "0": 700,
+        "1": 80
+      },
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "✅ 最终输出 - V6版本\n\n文件前缀: skating_v6_final"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 23,
+      "type": "Note",
+      "pos": {
+        "0": -300,
+        "1": 680
+      },
+      "size": {
+        "0": 315,
+        "1": 300
+      },
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 如果效果还不好:\n\n轮滑鞋还是丢失:\n→ denoise降到0.15-0.20\n→ 增加权重到1.9-2.0\n\n背景太空:\n→ denoise提高到0.35\n→ 增加背景权重\n\n背景太乱:\n→ 删除部分背景描述\n→ 只保留核心元素\n\n人物数量错:\n→ CFG提高到10\n→ 负面权重提高到2.2\n\n姿态不对:\n→ denoise降到0.15\n→ 几乎完全保留原图"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 12, 0, "MODEL"],
+    [2, 1, 1, 10, 0, "CLIP"],
+    [3, 1, 1, 11, 0, "CLIP"],
+    [4, 1, 2, 9, 1, "VAE"],
+    [5, 1, 2, 13, 1, "VAE"],
+    [6, 2, 0, 5, 0, "IMAGE"],
+    [7, 3, 0, 6, 0, "IMAGE"],
+    [8, 4, 0, 7, 0, "IMAGE"],
+    [9, 5, 0, 7, 1, "IMAGE"],
+    [10, 6, 0, 8, 1, "IMAGE"],
+    [11, 7, 0, 8, 0, "IMAGE"],
+    [12, 8, 0, 9, 0, "IMAGE"],
+    [13, 9, 0, 12, 3, "LATENT"],
+    [14, 10, 0, 12, 1, "CONDITIONING"],
+    [15, 11, 0, 12, 2, "CONDITIONING"],
+    [16, 12, 0, 13, 0, "LATENT"],
+    [17, 13, 0, 14, 0, "IMAGE"],
+    [18, 13, 0, 15, 0, "IMAGE"],
+    [30, 8, 0, 20, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "📌 V6 - 素材加载",
+      "bounding": [-1850, 50, 420, 1200],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "🔧 V6 - 尺寸优化+合成（768x768）",
+      "bounding": [-1450, 250, 400, 1450],
+      "color": "#643464",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "⚙️ V6 - 超强提示词+极低denoise",
+      "bounding": [-1050, 50, 750, 1000],
+      "color": "#c09430",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "🎬 V6 - 生成处理",
+      "bounding": [-350, 150, 750, 850],
+      "color": "#346434",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "💾 V6 - 最终输出",
+      "bounding": [350, 50, 800, 1600],
+      "color": "#232",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [1600, 100]
+    },
+    "workspace_info": {
+      "saveLock": false,
+      "id": "skating_scene_v6_ultra"
+    },
+    "frontendVersion": "1.25.11",
+    "version_info": {
+      "version": "v6",
+      "date": "2025-10-29",
+      "changes": [
+        "增大画布到1536x768",
+        "每人物放大到768x768",
+        "denoise降到0.25",
+        "提示词权重大幅提升",
+        "CFG提高到9"
+      ]
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "12": 0
+  },
+  "widget_idx_map": {
+    "12": {
+      "seed": 0,
+      "sampler_name": 4,
+      "scheduler": 5
+    }
+  }
+}
+

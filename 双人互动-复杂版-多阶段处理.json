@@ -1,0 +1,1152 @@
+{
+  "id": "complex-multi-stage-workflow",
+  "revision": 0,
+  "last_node_id": 35,
+  "last_link_id": 52,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": {
+        "0": -2000,
+        "1": 200
+      },
+      "size": {
+        "0": 350,
+        "1": 100
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1, 20]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [2, 3, 21, 22]
+        },
+        {
+          "label": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 5, 23, 24]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "XXMix_9realistic.safetensors"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": {
+        "0": -2000,
+        "1": 370
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [6]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "boy.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": {
+        "0": -2000,
+        "1": 810
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [7]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "girl.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 4,
+      "type": "EmptyImage",
+      "pos": {
+        "0": -1600,
+        "1": 400
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [8]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        1024,
+        512,
+        1
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 5,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1600,
+        "1": 560
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [9]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 6,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1600,
+        "1": 760
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [10, 30]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        512,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 7,
+      "type": "VAEEncode",
+      "pos": {
+        "0": -1200,
+        "1": 700
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [11]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1200,
+        "1": 200
+      },
+      "size": {
+        "0": 550,
+        "1": 250
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [12]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(masterpiece:1.3), (best quality:1.3), (ultra detailed:1.3),\n(2.5D style:1.5), semi-realistic, anime style, cartoon style,\n\n(only 1boy and 1girl:1.6), (exactly 2 people:1.6),\n(boy on left facing right:1.4), (girl on right:1.4),\n(holding hands together:1.5), (hand in hand:1.4),\nroller skating together, dynamic skating pose,\n\n(detailed roller skates:1.4), (roller skate wheels:1.3), (knee pads:1.2), (elbow pads:1.2),\ncolorful sportswear, athletic clothing,\n\n(happy smile:1.3), joyful expression, cheerful, laughing,\n\ndetailed face, detailed eyes, detailed hands,\n(detailed feet:1.2), (visible skates:1.3),\n\nbest quality, high detail, sharp focus,\nclean lines, vibrant colors"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1200,
+        "1": 500
+      },
+      "size": {
+        "0": 550,
+        "1": 150
+      },
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [13]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(worst quality:1.4), (low quality:1.4),\n(3 people:1.8), (multiple boys:1.8), (multiple girls:1.8), (crowd:1.8),\n(realistic:1.5), (photorealistic:1.5), (photo:1.4),\nflat shading, 2D flat, no depth,\nincomplete body, cut off, cropped,\n(no skates:1.5), (barefoot:1.5), (shoes:1.4),\nblurry feet, blurry shoes, missing details,\nsad, angry, separated,\nblurry, low resolution, distorted,\nbad anatomy, deformed, extra limbs"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": {
+        "0": -600,
+        "1": 300
+      },
+      "size": {
+        "0": 315,
+        "1": 330
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "label": "Latent",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [14]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        111111,
+        "randomize",
+        30,
+        8.5,
+        "dpmpp_2m",
+        "karras",
+        0.35
+      ]
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": {
+        "0": -200,
+        "1": 380
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [15, 25]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": 200,
+        "1": 200
+      },
+      "size": {
+        "0": 600,
+        "1": 300
+      },
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [26]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(masterpiece:1.3), (best quality:1.3), (ultra detailed:1.3),\n(2.5D style:1.5), semi-realistic, anime style,\n\n1boy and 1girl, holding hands, roller skating,\nboy on left, girl on right, hand in hand,\n\n# 🌈 梦幻背景场景（天马行空）\n(magical outdoor skating park:1.4), (fantasy background:1.3),\n(beautiful sunset sky:1.3), (orange and pink clouds:1.3),\n(dreamy atmosphere:1.3), (volumetric lighting:1.4),\n(god rays:1.3), (lens flare:1.2), (bokeh:1.3),\n\n(rainbow in sky:1.2), (floating particles:1.2), (sparkles:1.2),\n(cherry blossom petals floating:1.3), (magical glow:1.2),\n\n(beautiful skating rink:1.3), (colorful path:1.2),\n(distant mountains:1.2), (fantasy city skyline:1.2),\n(balloons floating:1.2), (birds flying:1.2),\n\n(warm golden lighting:1.3), (rim lighting:1.2),\n(depth of field:1.3), (atmospheric perspective:1.3),\n(cinematic composition:1.3),\n\ndetailed roller skates, visible skate wheels,\ncolorful clothing, happy expression,\n\nvibrant colors, high contrast, sharp details,\nbest quality, 8k, highly detailed"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 13,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": 200,
+        "1": 550
+      },
+      "size": {
+        "0": 600,
+        "1": 180
+      },
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [27]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(worst quality:1.4), (low quality:1.4),\n(multiple boys:1.8), (multiple girls:1.8), (3 people:1.8), (crowd:1.8),\n(realistic:1.5), (photorealistic:1.5),\n(empty background:1.6), (plain background:1.6), (white background:1.5),\n(messy:1.4), (cluttered:1.4), (chaotic:1.4),\n(dark:1.3), (gloomy:1.3), (rainy:1.3), (night:1.3),\n(indoor:1.4), (simple background:1.4),\nflat shading, no depth, 2D flat,\nblurry, low resolution, distorted,\nbad anatomy, deformed"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 14,
+      "type": "VAEEncode",
+      "pos": {
+        "0": 200,
+        "1": 780
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [28]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": {
+        "0": 900,
+        "1": 300
+      },
+      "size": {
+        "0": 315,
+        "1": 330
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 20
+        },
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 27
+        },
+        {
+          "label": "Latent",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [29]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        222222,
+        "randomize",
+        35,
+        7.5,
+        "dpmpp_2m",
+        "karras",
+        0.55
+      ]
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": {
+        "0": 1300,
+        "1": 380
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 29
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [31, 32]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": {
+        "0": 1600,
+        "1": 200
+      },
+      "size": {
+        "0": 600,
+        "1": 650
+      },
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "skating_dreamscape"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 18,
+      "type": "PreviewImage",
+      "pos": {
+        "0": 1600,
+        "1": 900
+      },
+      "size": {
+        "0": 600,
+        "1": 500
+      },
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 19,
+      "type": "Note",
+      "pos": {
+        "0": -2000,
+        "1": 100
+      },
+      "size": {
+        "0": 350,
+        "1": 100
+      },
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📋 阶段0: 素材加载\n\n加载 boy.png (512x512) 和 girl.png (512x512)\n确保人物清晰，位于画面中心"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 20,
+      "type": "Note",
+      "pos": {
+        "0": -1600,
+        "1": 300
+      },
+      "size": {
+        "0": 315,
+        "1": 80
+      },
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📋 阶段1: 画布创建+合成\n\n创建1024x512画布，左右并排放置人物"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "Note",
+      "pos": {
+        "0": -600,
+        "1": 200
+      },
+      "size": {
+        "0": 315,
+        "1": 80
+      },
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📋 阶段2: 细节保留处理\n\ndenoise=0.35 (低重绘，保留轮滑鞋细节)"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 22,
+      "type": "Note",
+      "pos": {
+        "0": 900,
+        "1": 200
+      },
+      "size": {
+        "0": 315,
+        "1": 80
+      },
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📋 阶段3: 背景强化处理\n\ndenoise=0.55 (添加梦幻背景)"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 23,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -1200,
+        "1": 800
+      },
+      "size": {
+        "0": 550,
+        "1": 400
+      },
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 24,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -200,
+        "1": 500
+      },
+      "size": {
+        "0": 350,
+        "1": 350
+      },
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 25,
+      "type": "Note",
+      "pos": {
+        "0": -1200,
+        "1": 1250
+      },
+      "size": {
+        "0": 550,
+        "1": 120
+      },
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "👀 预览1: 合成基础图\n\n检查两人是否完整并排显示\n✅ 左边：完整的男孩\n✅ 右边：完整的女孩\n如果不对，调整节点5和6的x值"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 26,
+      "type": "Note",
+      "pos": {
+        "0": -200,
+        "1": 900
+      },
+      "size": {
+        "0": 350,
+        "1": 150
+      },
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "👀 预览2: 细节保留阶段结果\n\n检查:\n✅ 轮滑鞋细节是否清晰\n✅ 人物姿态是否正确\n✅ 手拉手动作是否自然\n\n如果细节丢失:\n→ 降低denoise到0.25-0.30"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 27,
+      "type": "Note",
+      "pos": {
+        "0": 200,
+        "1": 100
+      },
+      "size": {
+        "0": 600,
+        "1": 80
+      },
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "💫 阶段3: 梦幻背景生成\n\n基于阶段2的结果，添加天马行空的背景场景"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 28,
+      "type": "Note",
+      "pos": {
+        "0": 1300,
+        "1": 480
+      },
+      "size": {
+        "0": 250,
+        "1": 300
+      },
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🎨 背景元素:\n\n✨ 夕阳天空\n✨ 橙粉色云彩\n✨ 彩虹\n✨ 漂浮的粒子\n✨ 樱花花瓣\n✨ 魔法光晕\n✨ 美丽的溜冰场\n✨ 远山\n✨ 幻想城市天际线\n✨ 气球\n✨ 飞鸟\n✨ 体积光\n✨ 镜头光晕\n✨ 景深效果"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 29,
+      "type": "Note",
+      "pos": {
+        "0": 900,
+        "1": 680
+      },
+      "size": {
+        "0": 315,
+        "1": 220
+      },
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 参数调优:\n\n如果背景太乱:\n→ denoise降到0.45-0.50\n→ 简化背景描述\n\n如果背景不够丰富:\n→ denoise提高到0.60-0.65\n→ CFG降到7\n\n如果人物变形:\n→ denoise降到0.40-0.45\n→ 增加人物权重\n\n如果细节丢失:\n→ 回到阶段2降低denoise"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 30,
+      "type": "Note",
+      "pos": {
+        "0": 1600,
+        "1": 100
+      },
+      "size": {
+        "0": 600,
+        "1": 80
+      },
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "✅ 最终输出\n\n完整的人物 + 清晰的轮滑鞋细节 + 梦幻的背景场景"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 10, 0, "MODEL"],
+    [2, 1, 1, 8, 0, "CLIP"],
+    [3, 1, 1, 9, 0, "CLIP"],
+    [4, 1, 2, 7, 1, "VAE"],
+    [5, 1, 2, 11, 1, "VAE"],
+    [6, 2, 0, 5, 1, "IMAGE"],
+    [7, 3, 0, 6, 1, "IMAGE"],
+    [8, 4, 0, 5, 0, "IMAGE"],
+    [9, 5, 0, 6, 0, "IMAGE"],
+    [10, 6, 0, 7, 0, "IMAGE"],
+    [11, 7, 0, 10, 3, "LATENT"],
+    [12, 8, 0, 10, 1, "CONDITIONING"],
+    [13, 9, 0, 10, 2, "CONDITIONING"],
+    [14, 10, 0, 11, 0, "LATENT"],
+    [15, 11, 0, 24, 0, "IMAGE"],
+    [20, 1, 0, 15, 0, "MODEL"],
+    [21, 1, 1, 12, 0, "CLIP"],
+    [22, 1, 1, 13, 0, "CLIP"],
+    [23, 1, 2, 14, 1, "VAE"],
+    [24, 1, 2, 16, 1, "VAE"],
+    [25, 11, 0, 14, 0, "IMAGE"],
+    [26, 12, 0, 15, 1, "CONDITIONING"],
+    [27, 13, 0, 15, 2, "CONDITIONING"],
+    [28, 14, 0, 15, 3, "LATENT"],
+    [29, 15, 0, 16, 0, "LATENT"],
+    [30, 6, 0, 23, 0, "IMAGE"],
+    [31, 16, 0, 17, 0, "IMAGE"],
+    [32, 16, 0, 18, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "🎬 阶段0: 素材准备",
+      "bounding": [-2050, 50, 420, 1200],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "🔗 阶段1: 画布+合成",
+      "bounding": [-1650, 250, 400, 1000],
+      "color": "#643464",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "⚙️ 阶段2: 细节保留（低denoise）",
+      "bounding": [-1250, 150, 1100, 950],
+      "color": "#af3535",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "🌈 阶段3: 背景强化（梦幻场景）",
+      "bounding": [150, 50, 1100, 900],
+      "color": "#346434",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "💾 最终输出",
+      "bounding": [1550, 50, 700, 1400],
+      "color": "#232",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5,
+      "offset": [1800, 200]
+    },
+    "workspace_info": {
+      "saveLock": false,
+      "id": "complex_multi_stage_v1"
+    },
+    "frontendVersion": "1.25.11"
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "10": 0,
+    "15": 0
+  },
+  "widget_idx_map": {
+    "10": {
+      "seed": 0,
+      "sampler_name": 4,
+      "scheduler": 5
+    },
+    "15": {
+      "seed": 0,
+      "sampler_name": 4,
+      "scheduler": 5
+    }
+  }
+}
+

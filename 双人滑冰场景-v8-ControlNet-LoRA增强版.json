@@ -1,0 +1,1258 @@
+{
+  "id": "skating-scene-v8-controlnet-lora",
+  "revision": 8,
+  "last_node_id": 35,
+  "last_link_id": 50,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": {
+        "0": -2200,
+        "1": 200
+      },
+      "size": {
+        "0": 350,
+        "1": 100
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [2, 3]
+        },
+        {
+          "label": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 5]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "XXMix_9realistic.safetensors"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 2,
+      "type": "LoraLoader",
+      "pos": {
+        "0": -2200,
+        "1": 360
+      },
+      "size": {
+        "0": 350,
+        "1": 130
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [6]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [7]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "add_detail.safetensors",
+        0.7,
+        0.7
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 3,
+      "type": "LoraLoader",
+      "pos": {
+        "0": -2200,
+        "1": 540
+      },
+      "size": {
+        "0": 350,
+        "1": 130
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [8]
+        },
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [9, 10]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "lighting_lora.safetensors",
+        0.6,
+        0.6
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": {
+        "0": -2200,
+        "1": 750
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [11, 20]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "boy.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": {
+        "0": -2200,
+        "1": 1190
+      },
+      "size": {
+        "0": 320,
+        "1": 380
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [12, 21]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "girl.png",
+        "image"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 6,
+      "type": "EmptyImage",
+      "pos": {
+        "0": -1800,
+        "1": 800
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [13]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        1536,
+        768,
+        1
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 7,
+      "type": "ImageScale",
+      "pos": {
+        "0": -1800,
+        "1": 960
+      },
+      "size": {
+        "0": 315,
+        "1": 130
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [14]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        768,
+        768,
+        "center"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 8,
+      "type": "ImageScale",
+      "pos": {
+        "0": -1800,
+        "1": 1140
+      },
+      "size": {
+        "0": 315,
+        "1": 130
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [15]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        768,
+        768,
+        "center"
+      ],
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 9,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1800,
+        "1": 1320
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [16]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 10,
+      "type": "ImageCompositeMasked",
+      "pos": {
+        "0": -1800,
+        "1": 1520
+      },
+      "size": {
+        "0": 315,
+        "1": 146
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "目标",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "label": "源",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [17, 22, 30]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        768,
+        0,
+        false
+      ],
+      "color": "#643464",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 11,
+      "type": "OpenposePreprocessor",
+      "pos": {
+        "0": -1400,
+        "1": 800
+      },
+      "size": {
+        "0": 315,
+        "1": 130
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [18, 31]
+        },
+        {
+          "label": "姿态关键点",
+          "name": "POSE_KEYPOINT",
+          "type": "POSE_KEYPOINT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OpenposePreprocessor"
+      },
+      "widgets_values": [
+        "enable",
+        "enable",
+        "enable",
+        1536
+      ],
+      "color": "#883488",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 12,
+      "type": "ControlNetLoader",
+      "pos": {
+        "0": -1400,
+        "1": 980
+      },
+      "size": {
+        "0": 315,
+        "1": 58
+      },
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "ControlNet",
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [19]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "control_v11p_sd15_openpose.pth"
+      ],
+      "color": "#883488",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 13,
+      "type": "ControlNetApplyAdvanced",
+      "pos": {
+        "0": -1400,
+        "1": 1090
+      },
+      "size": {
+        "0": 315,
+        "1": 186
+      },
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "label": "ControlNet",
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 19
+        },
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [25]
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [26]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.8,
+        0,
+        1
+      ],
+      "color": "#883488",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 14,
+      "type": "VAEEncode",
+      "pos": {
+        "0": -1400,
+        "1": 1350
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [27]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1000,
+        "1": 200
+      },
+      "size": {
+        "0": 650,
+        "1": 400
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [23]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(masterpiece:1.4), (best quality:1.4), (ultra detailed:1.3),\n(2.5D style:1.6), (anime style:1.5), (cartoon style:1.5), semi-realistic,\n\n# 🎯 核心人物\n(exactly 1boy and exactly 1girl:1.8), (only 2 people:1.8),\n(boy on left:1.6), (girl on right:1.6),\n(holding hands together:1.9), (hand in hand:1.8), (connected hands:1.7),\n(facing each other:1.4), (looking at each other:1.3),\n\n# 🛼 轮滑鞋细节（超强调）\n(both wearing roller skates:1.9), (detailed inline skates:1.8),\n(visible skate wheels:1.7), (four wheels per skate:1.6),\n(roller skating pose:1.6), (skating motion:1.5),\n(knee pads:1.5), (elbow pads:1.4), (protective gear:1.4),\n(detailed feet:1.6), (clear skate details:1.6),\n\n# 👔 服装\ncolorful sportswear, athletic clothing,\nboy: casual t-shirt and pants,\ngirl: sporty outfit, cute dress,\n\n# 😊 表情\n(happy smile:1.6), (joyful expression:1.5), cheerful, laughing,\nbig smile, excited, energetic,\n\n# 🌈 梦幻背景\n(beautiful outdoor skating park:1.5), (fantasy background:1.4),\n(magical sunset sky:1.5), (orange pink clouds:1.4), (golden hour:1.4),\n(rainbow:1.4), (floating cherry blossom petals:1.4),\n(volumetric lighting:1.5), (god rays:1.4), (lens flare:1.3),\n(sparkles:1.3), (magical atmosphere:1.4), (dreamy bokeh:1.4),\n(colorful skating rink:1.4), (beautiful path:1.3),\n(distant mountains:1.3), (balloons:1.3), (birds flying:1.2),\n\n# 💎 质量\ndetailed face, detailed eyes, detailed hands,\nsharp focus, high detail, vibrant colors,\ncinematic composition, depth of field,\natmospheric perspective, rim lighting,\nbest quality, 8k, ultra detailed"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 16,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -1000,
+        "1": 650
+      },
+      "size": {
+        "0": 650,
+        "1": 180
+      },
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [24]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(worst quality:1.6), (low quality:1.6),\n(3 or more people:2.0), (multiple boys:2.0), (multiple girls:2.0),\n(crowd:2.0), (extra person:1.9), (background character:1.8),\n(realistic:1.7), (photorealistic:1.7), (photo:1.6),\n(no skates:2.0), (barefoot:2.0), (shoes:1.9), (sneakers:1.8),\n(standing still:1.7), (not skating:1.7),\n(blurry feet:1.8), (blurry skates:1.8), (missing wheels:1.7),\n(incomplete skates:1.7), (deformed skates:1.7),\n(empty background:1.7), (plain background:1.7),\n(messy:1.5), (cluttered:1.5), (chaotic:1.5),\nflat shading, 2D flat, no depth,\nseparated, not holding hands, alone,\nincomplete body, cut off, cropped,\nsad, angry, crying, gloomy,\nblurry, low resolution, distorted,\nbad anatomy, bad hands, deformed"
+      ],
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 17,
+      "type": "KSampler",
+      "pos": {
+        "0": -300,
+        "1": 400
+      },
+      "size": {
+        "0": 315,
+        "1": 330
+      },
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "label": "Latent",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [28]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        999999,
+        "randomize",
+        35,
+        8,
+        "dpmpp_2m",
+        "karras",
+        0.35
+      ]
+    },
+    {
+      "id": 18,
+      "type": "VAEDecode",
+      "pos": {
+        "0": 100,
+        "1": 480
+      },
+      "size": {
+        "0": 210,
+        "1": 46
+      },
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 28
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [29, 32]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 19,
+      "type": "SaveImage",
+      "pos": {
+        "0": 400,
+        "1": 200
+      },
+      "size": {
+        "0": 750,
+        "1": 800
+      },
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "skating_v8_controlnet"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "PreviewImage",
+      "pos": {
+        "0": 400,
+        "1": 1050
+      },
+      "size": {
+        "0": 750,
+        "1": 650
+      },
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 21,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -1800,
+        "1": 200
+      },
+      "size": {
+        "0": 250,
+        "1": 280
+      },
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 22,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -1800,
+        "1": 520
+      },
+      "size": {
+        "0": 250,
+        "1": 240
+      },
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 23,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -1400,
+        "1": 200
+      },
+      "size": {
+        "0": 650,
+        "1": 550
+      },
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 24,
+      "type": "PreviewImage",
+      "pos": {
+        "0": -700,
+        "1": 200
+      },
+      "size": {
+        "0": 350,
+        "1": 400
+      },
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#883488",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 25,
+      "type": "Note",
+      "pos": {
+        "0": -2200,
+        "1": 100
+      },
+      "size": {
+        "0": 350,
+        "1": 80
+      },
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "📌 V8 - ControlNet + LoRA 增强版\n\n核心改进: 姿态控制 + 细节增强"
+      ],
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 26,
+      "type": "Note",
+      "pos": {
+        "0": -2200,
+        "1": 700
+      },
+      "size": {
+        "0": 350,
+        "1": 180
+      },
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🎯 LoRA 说明:\n\n节点2: add_detail (细节增强)\n  - 权重: 0.7\n  - 用途: 保留轮滑鞋等细节\n  \n节点3: lighting_lora (光照增强)\n  - 权重: 0.6\n  - 用途: 增强背景光效\n\n⚠️ 如果没有这些LoRA，可以删除这两个节点，直接连接节点1到节点8"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 27,
+      "type": "Note",
+      "pos": {
+        "0": -1400,
+        "1": 1500
+      },
+      "size": {
+        "0": 650,
+        "1": 200
+      },
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🎮 ControlNet 说明:\n\n节点11: DWPreprocessor (姿态提取)\n  - 从合成图中提取人物姿态\n  - densepose_21 模式提供精确的身体结构\n  \n节点12: ControlNetLoader (加载控制网络)\n  - 使用 OpenPose 控制姿态\n  - 需要下载: control_v11p_sd15_openpose.pth\n  \n节点13: ControlNetApplyAdvanced (应用控制)\n  - strength: 0.8 (姿态控制强度)\n  - 确保手拉手动作准确\n\n⚠️ 需要安装: comfyui_controlnet_aux 插件"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 28,
+      "type": "Note",
+      "pos": {
+        "0": -300,
+        "1": 200
+      },
+      "size": {
+        "0": 315,
+        "1": 180
+      },
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🔧 V8 关键参数:\n\ndenoise: 0.35\nCFG: 8\nsteps: 35\n\nControlNet强度: 0.8\nLoRA1 (detail): 0.7\nLoRA2 (lighting): 0.6\n\n提示词权重进一步提升"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 29,
+      "type": "Note",
+      "pos": {
+        "0": -700,
+        "1": 650
+      },
+      "size": {
+        "0": 350,
+        "1": 220
+      },
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "👀 预览说明:\n\n预览1: 原始boy素材\n预览2: 原始girl素材  \n预览3: 合成后的基础图\n预览4: ControlNet姿态检测图\n  ↑ 这里会显示检测到的姿态骨骼\n  ↑ 确认两人都被正确识别\n\n如果姿态检测不准确:\n→ 调整 DWPreprocessor 参数\n→ 或降低 ControlNet 强度"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 30,
+      "type": "Note",
+      "pos": {
+        "0": -300,
+        "1": 780
+      },
+      "size": {
+        "0": 315,
+        "1": 280
+      },
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "🎯 如果效果不好:\n\n轮滑鞋还是模糊:\n→ add_detail权重提高到0.9\n→ denoise降到0.25\n\n姿态不准确:\n→ ControlNet强度提高到0.9\n→ 或重新拍摄参考姿态图\n\n背景不够丰富:\n→ lighting_lora权重提高到0.8\n→ denoise提高到0.45\n\n人物变形:\n→ ControlNet强度降到0.6\n→ denoise降到0.25\n\n多余人物:\n→ CFG提高到9-10"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 1, 1, 2, 1, "CLIP"],
+    [3, 1, 1, 3, 1, "CLIP"],
+    [4, 1, 2, 14, 1, "VAE"],
+    [5, 1, 2, 18, 1, "VAE"],
+    [6, 2, 0, 3, 0, "MODEL"],
+    [7, 2, 1, 3, 1, "CLIP"],
+    [8, 3, 0, 17, 0, "MODEL"],
+    [9, 3, 1, 15, 0, "CLIP"],
+    [10, 3, 1, 16, 0, "CLIP"],
+    [11, 4, 0, 7, 0, "IMAGE"],
+    [12, 5, 0, 8, 0, "IMAGE"],
+    [13, 6, 0, 9, 0, "IMAGE"],
+    [14, 7, 0, 9, 1, "IMAGE"],
+    [15, 8, 0, 10, 1, "IMAGE"],
+    [16, 9, 0, 10, 0, "IMAGE"],
+    [17, 10, 0, 11, 0, "IMAGE"],
+    [18, 11, 0, 13, 3, "IMAGE"],
+    [19, 12, 0, 13, 2, "CONTROL_NET"],
+    [20, 4, 0, 21, 0, "IMAGE"],
+    [21, 5, 0, 22, 0, "IMAGE"],
+    [22, 10, 0, 14, 0, "IMAGE"],
+    [23, 15, 0, 13, 0, "CONDITIONING"],
+    [24, 16, 0, 13, 1, "CONDITIONING"],
+    [25, 13, 0, 17, 1, "CONDITIONING"],
+    [26, 13, 1, 17, 2, "CONDITIONING"],
+    [27, 14, 0, 17, 3, "LATENT"],
+    [28, 17, 0, 18, 0, "LATENT"],
+    [29, 18, 0, 19, 0, "IMAGE"],
+    [30, 10, 0, 23, 0, "IMAGE"],
+    [31, 11, 0, 24, 0, "IMAGE"],
+    [32, 18, 0, 20, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "📌 V8 - 模型+LoRA加载",
+      "bounding": [-2250, 50, 420, 650],
+      "color": "#af3535",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "🎨 V8 - 素材处理+合成",
+      "bounding": [-2250, 720, 420, 900],
+      "color": "#3f789e",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "🔗 V8 - 图片合成区",
+      "bounding": [-1850, 750, 400, 950],
+      "color": "#643464",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "🎮 V8 - ControlNet姿态控制",
+      "bounding": [-1450, 750, 700, 1000],
+      "color": "#883488",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "✍️ V8 - 提示词",
+      "bounding": [-1050, 50, 750, 850],
+      "color": "#c09430",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "🎬 V8 - 生成处理",
+      "bounding": [-350, 150, 750, 950],
+      "color": "#346434",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "💾 V8 - 最终输出",
+      "bounding": [350, 50, 850, 1700],
+      "color": "#232",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [2000, 200]
+    },
+    "workspace_info": {
+      "saveLock": false,
+      "id": "skating_v8_controlnet_lora"
+    },
+    "frontendVersion": "1.25.11",
+    "version_info": {
+      "version": "v8",
+      "date": "2025-10-29",
+      "features": [
+        "ControlNet姿态控制",
+        "双LoRA细节增强",
+        "姿态检测可视化",
+        "更精确的手拉手控制"
+      ]
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "17": 0
+  },
+  "widget_idx_map": {
+    "17": {
+      "seed": 0,
+      "sampler_name": 4,
+      "scheduler": 5
+    }
+  }
+}
+

@@ -1,0 +1,563 @@
+# =============================================================================
+# 2.5D 分层动画 - 参数预设配置
+# =============================================================================
+# 用途: 不同动画类型的推荐参数配置
+# 使用: 复制对应模板的参数到 ComfyUI 工作流中
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 模板 1: 待机动画 (Idle Animation)
+# -----------------------------------------------------------------------------
+# 适用场景: 角色立绘、游戏待机界面、Vtuber 静止状态
+# 特点: 轻微运动、循环流畅、细节保持
+# -----------------------------------------------------------------------------
+
+idle_animation:
+  描述: "轻微呼吸和头部摆动的循环动画"
+  
+  基础设置:
+    帧数: 16
+    FPS: 8
+    分辨率: "512x512"
+    循环: true
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, full body, idle animation, breathing motion,
+      slight body sway, natural stance, relaxed pose,
+      soft lighting, depth of field, professional quality,
+      subtle movement, calm atmosphere
+    
+    负面: >
+      lowres, bad anatomy, bad hands, blurry, 
+      choppy motion, stiff pose, inconsistent character,
+      flat shading, oversaturated, robotic movement
+  
+  分层参数:
+    头部:
+      denoise: 0.25
+      cfg_scale: 7.5
+      motion_scale: 0.3
+      steps: 25
+      说明: "最低变化，保持面部细节"
+    
+    身体:
+      denoise: 0.35
+      cfg_scale: 7.0
+      motion_scale: 0.4
+      steps: 25
+      说明: "轻微起伏模拟呼吸"
+    
+    手臂:
+      denoise: 0.40
+      cfg_scale: 6.5
+      motion_scale: 0.5
+      steps: 25
+      说明: "极轻微摆动"
+    
+    腿部:
+      denoise: 0.30
+      cfg_scale: 7.0
+      motion_scale: 0.2
+      steps: 25
+      说明: "几乎静止，只有重心微调"
+  
+  预计时间: "3-4 分钟 (RTX 4090)"
+  显存占用: "12-15GB"
+  
+  技巧提示:
+    - 使用低 denoise 保持一致性
+    - motion_scale 控制在 0.2-0.5 之间
+    - 适合作为第一个测试项目
+
+
+# -----------------------------------------------------------------------------
+# 模板 2: 走路循环 (Walk Cycle)
+# -----------------------------------------------------------------------------
+# 适用场景: 游戏角色移动、动画短片、教学演示
+# 特点: 周期性运动、需要精确同步
+# -----------------------------------------------------------------------------
+
+walk_cycle:
+  描述: "自然的走路步态循环动画"
+  
+  基础设置:
+    帧数: 16
+    FPS: 8
+    分辨率: "512x512"
+    循环: true
+    特殊要求: "必须使用左右腿分离遮罩"
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, full body, walking cycle, natural gait,
+      forward motion, arm swing, weight shift,
+      step by step, dynamic balance, rhythmic movement,
+      professional animation, smooth motion
+    
+    负面: >
+      lowres, bad anatomy, stiff legs, floating,
+      unnatural gait, robotic walk, choppy motion,
+      inconsistent stride, bad foot placement
+  
+  分层参数:
+    头部:
+      denoise: 0.30
+      cfg_scale: 7.5
+      motion_scale: 0.4
+      steps: 25
+      说明: "轻微上下起伏跟随步态"
+    
+    身体:
+      denoise: 0.40
+      cfg_scale: 7.0
+      motion_scale: 0.5
+      steps: 25
+      说明: "周期性起伏和轻微旋转"
+    
+    右臂:
+      denoise: 0.60
+      cfg_scale: 6.5
+      motion_scale: 1.0
+      steps: 25
+      说明: "前后摆动 (与左腿同步)"
+    
+    左臂:
+      denoise: 0.60
+      cfg_scale: 6.5
+      motion_scale: 1.0
+      steps: 25
+      说明: "前后摆动 (与右腿同步)"
+    
+    右腿:
+      denoise: 0.65
+      cfg_scale: 6.5
+      motion_scale: 1.2
+      steps: 25
+      说明: "抬腿迈步 (0-8帧前，9-16帧后)"
+    
+    左腿:
+      denoise: 0.65
+      cfg_scale: 6.5
+      motion_scale: 1.2
+      steps: 25
+      说明: "抬腿迈步 (0-8帧后，9-16帧前)"
+  
+  预计时间: "4-5 分钟 (RTX 4090)"
+  显存占用: "15-18GB"
+  
+  技巧提示:
+    - 手臂和腿的 seed 可以略微不同 (±1) 增加自然感
+    - 注意重心转移，身体应有轻微左右摆动
+    - 帧 0 和帧 16 应该是相同的姿态 (循环)
+    - 可以添加轻微的上下起伏模拟走路的韵律
+
+
+# -----------------------------------------------------------------------------
+# 模板 3: 挥手问候 (Waving)
+# -----------------------------------------------------------------------------
+# 适用场景: 打招呼动画、互动元素、表情包
+# 特点: 单侧运动为主、表情配合
+# -----------------------------------------------------------------------------
+
+waving:
+  描述: "友好的挥手问候动作"
+  
+  基础设置:
+    帧数: 24
+    FPS: 12
+    分辨率: "512x512"
+    循环: false
+    特殊要求: "左右手臂分离"
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, full body, waving hand, friendly gesture,
+      raised arm, hand motion, slight smile,
+      greeting pose, cheerful expression, welcoming,
+      dynamic arm movement, natural wave
+    
+    负面: >
+      lowres, bad anatomy, stiff arm, unnatural pose,
+      awkward hand position, robotic motion
+  
+  分层参数:
+    头部:
+      denoise: 0.28
+      cfg_scale: 7.5
+      motion_scale: 0.3
+      steps: 25
+      说明: "轻微转向挥手方向"
+    
+    身体:
+      denoise: 0.35
+      cfg_scale: 7.0
+      motion_scale: 0.4
+      steps: 25
+      说明: "保持稳定，略微倾向挥手侧"
+    
+    右臂:
+      denoise: 0.70
+      cfg_scale: 6.5
+      motion_scale: 1.2
+      steps: 25
+      说明: "大幅挥动 (主动作)"
+    
+    左臂:
+      denoise: 0.40
+      cfg_scale: 6.5
+      motion_scale: 0.5
+      steps: 25
+      说明: "保持自然下垂"
+    
+    腿部:
+      denoise: 0.30
+      cfg_scale: 7.0
+      motion_scale: 0.3
+      steps: 25
+      说明: "基本静止"
+  
+  动作分解:
+    帧 0-6: "手臂从下方抬起"
+    帧 7-12: "手臂在上方左右挥动"
+    帧 13-18: "继续挥动"
+    帧 19-24: "手臂放下回到初始位置"
+  
+  预计时间: "5-6 分钟 (RTX 4090)"
+  显存占用: "15-18GB"
+
+
+# -----------------------------------------------------------------------------
+# 模板 4: 跳舞动作 (Dancing)
+# -----------------------------------------------------------------------------
+# 适用场景: 音乐视频、舞蹈动画、表演场景
+# 特点: 全身大幅度运动、节奏感强
+# -----------------------------------------------------------------------------
+
+dancing:
+  描述: "有节奏的舞蹈动作"
+  
+  基础设置:
+    帧数: 32
+    FPS: 16
+    分辨率: "512x512"
+    循环: true
+    特殊要求: "所有肢体独立控制"
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, full body, dancing, rhythmic movement,
+      dynamic pose, expressive motion, energetic,
+      graceful movement, musical, choreographed,
+      flowing motion, professional dance animation
+    
+    负面: >
+      lowres, bad anatomy, stiff movement, awkward pose,
+      unnatural motion, choppy animation, robotic dance
+  
+  分层参数:
+    头部:
+      denoise: 0.35
+      cfg_scale: 7.0
+      motion_scale: 0.5
+      steps: 30
+      说明: "跟随身体节奏摆动"
+    
+    身体:
+      denoise: 0.50
+      cfg_scale: 7.0
+      motion_scale: 0.8
+      steps: 30
+      说明: "扭动和倾斜"
+    
+    手臂:
+      denoise: 0.70
+      cfg_scale: 6.0
+      motion_scale: 1.4
+      steps: 30
+      说明: "大幅度舞蹈动作"
+    
+    腿部:
+      denoise: 0.75
+      cfg_scale: 6.0
+      motion_scale: 1.5
+      steps: 30
+      说明: "步伐和跳跃"
+  
+  预计时间: "8-10 分钟 (RTX 4090)"
+  显存占用: "20-22GB"
+  
+  技巧提示:
+    - 使用较高的 motion_scale 创造动感
+    - 考虑添加背景音乐的节奏点作为关键帧
+    - 可以分段生成再拼接
+    - 后期添加运动模糊增强效果
+
+
+# -----------------------------------------------------------------------------
+# 模板 5: 转身动作 (Turn Around)
+# -----------------------------------------------------------------------------
+# 适用场景: 角色展示、三视图动画、回头动作
+# 特点: 透视变化、遮挡关系复杂
+# -----------------------------------------------------------------------------
+
+turn_around:
+  描述: "360度转身展示角色"
+  
+  基础设置:
+    帧数: 32
+    FPS: 12
+    分辨率: "512x512"
+    循环: true
+    难度: "高级 (需要 ControlNet)"
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, full body, turning around, rotation,
+      360 degree view, character showcase,
+      smooth rotation, dynamic perspective,
+      detailed from all angles
+    
+    负面: >
+      lowres, bad anatomy, inconsistent perspective,
+      distorted proportions, awkward rotation
+  
+  分层参数:
+    头部:
+      denoise: 0.40
+      cfg_scale: 8.0
+      motion_scale: 0.6
+      steps: 30
+      说明: "透视变化最明显"
+    
+    身体:
+      denoise: 0.45
+      cfg_scale: 7.5
+      motion_scale: 0.6
+      steps: 30
+      说明: "保持体积感"
+    
+    手臂:
+      denoise: 0.55
+      cfg_scale: 7.0
+      motion_scale: 0.8
+      steps: 30
+      说明: "前后臂遮挡关系变化"
+    
+    腿部:
+      denoise: 0.50
+      cfg_scale: 7.0
+      motion_scale: 0.5
+      steps: 30
+      说明: "相对稳定"
+  
+  必需:
+    - "Depth ControlNet (权重 0.7)"
+    - "OpenPose 序列 (旋转姿态)"
+    - "更高的 IP-Adapter 权重 (0.85+)"
+  
+  预计时间: "10-12 分钟 (RTX 4090)"
+  显存占用: "22-24GB"
+
+
+# -----------------------------------------------------------------------------
+# 模板 6: 表情变化 (Facial Expression)
+# -----------------------------------------------------------------------------
+# 适用场景: 表情包、对话场景、情绪展示
+# 特点: 只改变头部，身体保持不变
+# -----------------------------------------------------------------------------
+
+facial_expression:
+  描述: "面部表情从中性到微笑的过渡"
+  
+  基础设置:
+    帧数: 12
+    FPS: 12
+    分辨率: "1024x1024"  # 更高分辨率看清面部
+    循环: false
+  
+  提示词:
+    正面: >
+      masterpiece, best quality, 2.5D style, anime,
+      1girl, portrait focus, changing expression,
+      from neutral to smiling, subtle emotion,
+      detailed facial features, expressive eyes,
+      natural expression transition
+    
+    负面: >
+      lowres, bad anatomy, bad face, distorted features,
+      inconsistent face, unnatural smile
+  
+  分层参数:
+    头部:
+      denoise: 0.35  # 稍高以允许表情变化
+      cfg_scale: 8.5  # 高控制保持五官
+      motion_scale: 0.3
+      steps: 30
+      说明: "主要变化区域"
+    
+    身体:
+      denoise: 0.20  # 极低，几乎不变
+      cfg_scale: 8.0
+      motion_scale: 0.2
+      steps: 25
+      说明: "保持静止"
+    
+    手臂:
+      denoise: 0.20
+      cfg_scale: 7.5
+      motion_scale: 0.2
+      steps: 25
+      说明: "静止"
+    
+    腿部:
+      denoise: 0.20
+      cfg_scale: 7.5
+      motion_scale: 0.2
+      steps: 25
+      说明: "静止"
+  
+  技巧提示:
+    - 可以只渲染头部层，其他层用静态图
+    - 考虑使用 CodeFormer 后处理面部
+    - 更高分辨率 (1024) 能看清表情细节
+  
+  预计时间: "3-4 分钟 (RTX 4090)"
+
+
+# -----------------------------------------------------------------------------
+# 通用优化建议
+# -----------------------------------------------------------------------------
+
+optimization_tips:
+  
+  提升一致性:
+    - "使用固定 seed"
+    - "IP-Adapter weight 0.7-0.85"
+    - "降低 denoise (特别是头部)"
+    - "增加 context_overlap"
+  
+  提升流畅度:
+    - "增加帧数 (16 → 24 → 32)"
+    - "使用 RIFE 帧插值"
+    - "增加 context_overlap 到 6-8"
+    - "使用 motion_scale 的中间值 (0.5-0.8)"
+  
+  提升质量:
+    - "增加 steps (25 → 30 → 35)"
+    - "使用更高分辨率"
+    - "后处理: Real-ESRGAN 放大"
+    - "面部: CodeFormer 修复"
+  
+  减少显存:
+    - "降低分辨率 (1024 → 768 → 512)"
+    - "减少帧数"
+    - "减少 batch_size"
+    - "使用 --lowvram 启动参数"
+  
+  加速生成:
+    - "降低 steps (30 → 25 → 20)"
+    - "使用 euler_a 采样器 (更快)"
+    - "启用 xFormers"
+    - "降低分辨率做测试"
+
+
+# -----------------------------------------------------------------------------
+# 采样器推荐
+# -----------------------------------------------------------------------------
+
+sampler_recommendations:
+  
+  质量优先:
+    采样器: "dpmpp_2m_sde"
+    调度器: "karras"
+    特点: "细节好、一致性强"
+    适用: "头部、身体"
+  
+  速度优先:
+    采样器: "euler_a"
+    调度器: "normal"
+    特点: "快速、适合测试"
+    适用: "快速预览"
+  
+  运动优先:
+    采样器: "dpmpp_sde"
+    调度器: "karras"
+    特点: "动作自然、流畅"
+    适用: "手臂、腿部"
+  
+  平衡选择:
+    采样器: "dpmpp_2m"
+    调度器: "karras"
+    特点: "质量和速度平衡"
+    适用: "通用"
+
+
+# -----------------------------------------------------------------------------
+# 分辨率建议
+# -----------------------------------------------------------------------------
+
+resolution_guide:
+  
+  "512x512":
+    用途: "快速测试、预览"
+    时间: "3-5 分钟 (16帧)"
+    显存: "12-15GB"
+    
+  "768x768":
+    用途: "标准质量、商用"
+    时间: "6-8 分钟 (16帧)"
+    显存: "18-22GB"
+    
+  "1024x1024":
+    用途: "高质量、展示"
+    时间: "10-15 分钟 (16帧)"
+    显存: "22-24GB (接近上限)"
+    建议: "先生成 512 再放大"
+  
+  "384x384":
+    用途: "超快测试"
+    时间: "1-2 分钟 (16帧)"
+    显存: "8-10GB"
+
+
+# -----------------------------------------------------------------------------
+# 常见问题速查
+# -----------------------------------------------------------------------------
+
+troubleshooting:
+  
+  角色不一致:
+    原因: "denoise 太高或没用 IP-Adapter"
+    解决: "降低 denoise, 增加 IP-Adapter weight"
+  
+  动作太小:
+    原因: "denoise 或 motion_scale 太低"
+    解决: "增加相关参数 +0.1~0.2"
+  
+  动作抖动:
+    原因: "motion_scale 太高或 overlap 不足"
+    解决: "降低 motion_scale, 增加 overlap"
+  
+  有明显接缝:
+    原因: "遮罩问题"
+    解决: "检查遮罩重叠,增加羽化"
+  
+  显存不足:
+    原因: "分辨率或帧数太高"
+    解决: "降低分辨率, 减少帧数, 或分批处理"
+
+
+# =============================================================================
+# 文件结尾
+# =============================================================================
+# 更多详细信息请参考:
+# - 快速开始指南-2.5D分层动画.md
+# - 分层动画技术文档-RTX4090.md
+# =============================================================================
+
